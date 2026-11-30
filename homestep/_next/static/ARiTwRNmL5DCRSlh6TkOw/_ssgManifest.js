@@ -1,0 +1,1 @@
+self.__SSG_MANIFEST=new Set(["\u002Fguidebook\u002F[chapter]","\u002Fhospitals\u002F[id]","\u002Frehab\u002F[id]"]);self.__SSG_MANIFEST_CB&&self.__SSG_MANIFEST_CB()

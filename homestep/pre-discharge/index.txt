@@ -1,0 +1,32 @@
+1:"/lab-guide/homestep/_next/static/chunks/1jabxpl_-nhcq.js"
+2:"LoadingBoundaryProvider"
+3:I[39756,["$1"],"$2"]
+4:"$Sreact.fragment"
+5:I[22016,["$1"],""]
+6:I[97509,["$1"],"DesktopNav"]
+7:I[39756,["$1"],"default"]
+8:"/lab-guide/homestep/_next/static/chunks/18d2e14lk2puj.js"
+9:I[58298,["$1","$8"],"default"]
+a:I[37457,["$1"],"default"]
+b:I[97509,["$1"],"MobileTabBar"]
+f:"/lab-guide/homestep/_next/static/chunks/0uir45hqg6mfy.js"
+10:"/lab-guide/homestep/_next/static/chunks/2tkw39e3dolb8.js"
+11:"PreDischargeModule"
+12:I[94019,["$1","$f","$10"],"$11"]
+13:I[97367,["$1"],"OutletBoundary"]
+14:"$Sreact.suspense"
+16:"ViewportBoundary"
+17:I[97367,["$1"],"$16"]
+19:"MetadataBoundary"
+1a:I[97367,["$1"],"$19"]
+1c:I[68027,["$1"],"default",1]
+:HL["/lab-guide/homestep/_next/static/chunks/2t2j-ktx4azbj.css","style"]
+d:X
+e:[["children",{"s":"__PAGE__","h":512,"d":{"r":["$","$4","c",{"children":[[["$","div",null,{"className":"mb-6","children":[["$","h1",null,{"children":"퇴원 전 준비"}],["$","p",null,{"className":"hs-muted","children":"퇴원 전에 절차·갈 곳·외래 이동을 미리 확인합니다. 가입 없이 쓰고, 기록은 이 기기에만 저장됩니다."}],"$undefined"]}],["$","$L12",null,{}]],[["$","script","script-0",{"src":"/lab-guide/homestep/_next/static/chunks/0uir45hqg6mfy.js","async":true,"nonce":"$undefined"}],["$","script","script-1",{"src":"/lab-guide/homestep/_next/static/chunks/2tkw39e3dolb8.js","async":true,"nonce":"$undefined"}]],["$","$L13",null,{"children":["$","$14",null,{"name":"Next.MetadataOutlet","children":"$@15"}]}]]}],"p":false,"v":null}}]]
+c:[["children",{"s":"pre-discharge","h":512,"d":{"r":["$","$4","c",{"children":[null,["$","$L7",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$La",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]]}],"p":false,"v":"$d"},"c":"$Qe"}]]
+0:{"P":null,"c":["","pre-discharge",""],"q":"","i":false,"t":{"t":{"s":"","h":532,"d":{"r":["$","$L3",null,{"loading":[["$","p","l",{"role":"status","aria-live":"polite","className":"hs-muted","children":"화면을 불러오는 중입니다."}],[],null],"children":["$","$4","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/lab-guide/homestep/_next/static/chunks/2t2j-ktx4azbj.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","script","script-0",{"src":"/lab-guide/homestep/_next/static/chunks/1jabxpl_-nhcq.js","async":true,"nonce":"$undefined"}]],["$","html",null,{"lang":"ko","children":["$","body",null,{"children":["$","div",null,{"className":"flex min-h-dvh flex-col","children":[["$","a",null,{"href":"#main","className":"sr-only focus:not-sr-only","children":"본문으로 건너뛰기"}],["$","header",null,{"className":"sticky top-0 z-10 border-b","style":{"background":"var(--color-surface)","borderColor":"var(--color-border)"},"children":["$","div",null,{"className":"mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-2 px-4 py-2","children":[["$","$L5",null,{"href":"/","className":"inline-flex min-h-12 items-center gap-2 no-underline","style":{"color":"var(--color-text)"},"children":[["$","span",null,{"aria-hidden":true,"className":"inline-grid h-8 w-8 place-items-center rounded-lg font-bold","style":{"background":"var(--color-primary)","color":"var(--color-primary-foreground)"},"children":"H"}],["$","span",null,{"className":"font-bold","children":"홈스텝"}]]}],["$","$L6",null,{}]]}]}],["$","main",null,{"id":"main","className":"mx-auto w-full max-w-3xl flex-1 px-4 py-6","children":["$","$L7",null,{"parallelRouterKey":"children","error":"$9","errorStyles":[],"errorScripts":[["$","script","script-0",{"src":"/lab-guide/homestep/_next/static/chunks/18d2e14lk2puj.js","async":true,"nonce":"$undefined"}]],"template":["$","$La",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":[["$","section",null,{"className":"hs-card","children":[["$","h1",null,{"children":"요청하신 화면을 찾을 수 없습니다."}],["$","p",null,{"className":"hs-muted","children":"주소가 바뀌었거나 없는 화면입니다."}],["$","$L5",null,{"href":"/","className":"hs-btn hs-btn-primary","children":"홈으로 돌아가기"}]]}],[]],"forbidden":"$undefined","unauthorized":"$undefined"}]}],["$","div",null,{"className":"pb-[calc(var(--tabbar-h)+env(safe-area-inset-bottom,0px))] md:pb-0","children":["$","footer",null,{"data-testid":"disclaimer-footer","className":"border-t px-4 py-4","style":{"borderColor":"var(--color-border)","background":"var(--color-surface)"},"children":["$","div",null,{"className":"mx-auto max-w-3xl","children":[["$","p",null,{"className":"hs-caption m-0","style":{"color":"var(--color-text)"},"children":"본 서비스는 의학적 진료를 대체하지 않으며, 이상 증세 발생 시 즉시 전문의와 상담하시기 바랍니다."}],["$","p",null,{"className":"hs-caption mt-1 mb-0","children":"입력하신 기록은 현재 기기 브라우저에만 저장되며, 브라우저 초기화나 기기 변경 시 사라질 수 있습니다."}],["$","p",null,{"className":"hs-caption mt-1 mb-0","children":"홈스텝(Home Step) 시연판 · 운동 안내는 전문가 감수 전입니다."}]]}]}]}],["$","$Lb",null,{}]]}]}]}]]}]}],"p":false,"v":null},"c":"$Qc"},"h":{"r":["$","$4","h",{"children":[null,["$","$L17",null,{"children":"$L18"}],["$","$L1a",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$14",null,{"name":"Next.Metadata","children":"$L1b"}]}],null]}],null]}],"p":false,"v":null}},"m":"$undefined","G":["$1c",[["$","link","0",{"rel":"stylesheet","href":"/lab-guide/homestep/_next/static/chunks/2t2j-ktx4azbj.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]]],"S":true,"r":"$undefined","s":"$undefined","a":"$undefined","l":"$undefined","p":"$undefined","d":"$undefined","b":"ARiTwRNmL5DCRSlh6TkOw"}
+d:C
+18:[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}],["$","meta","2",{"name":"theme-color","content":"#0F766E"}]]
+1d:I[27201,["$1"],"IconMark"]
+15:null
+1b:[["$","title","0",{"children":"퇴원 전 준비 — 홈스텝"}],["$","meta","1",{"name":"description","content":"가입 없이 쓰는 퇴원 환자 보호자용 가정 돌봄·재활 안내 (시연판)"}],["$","link","2",{"rel":"icon","href":"/lab-guide/homestep/icon.svg?icon.1emg1x3ru85hn.svg","sizes":"any","type":"image/svg+xml"}],["$","$L1d","3",{}]]
