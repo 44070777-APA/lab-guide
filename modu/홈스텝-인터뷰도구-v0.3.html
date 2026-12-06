@@ -1,0 +1,703 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>홈스텝 보호자 시연·인터뷰 기록</title>
+<style>
+:root{--ink:#14211d;--muted:#425650;--green:#0f5c4a;--green-soft:#e1f0e8;--paper:#f5f6f1;--line:#bccbc4;--warn:#8a1c1c;--warn-soft:#fde8e6;--note:#fff3d6;--note-line:#a87a2b}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{font-size:17px}
+body{margin:0;background:var(--paper);color:var(--ink);font:1rem/1.6 system-ui,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+.wrap{width:min(100% - 32px,46rem);margin:0 auto;padding-bottom:3rem}
+header{padding:1rem 0 .4rem}
+h1{font-size:1.5rem;line-height:1.3;margin:0 0 .3rem}
+h2{font-size:1.2rem;margin:0 0 .6rem}
+h3{font-size:1.02rem;margin:0 0 .4rem}
+p{margin:0 0 .5rem}
+.muted{color:var(--muted)}
+.small{font-size:.86rem}
+.card{background:#fff;border:1px solid var(--line);border-radius:.9rem;padding:1rem;margin:0 0 1rem}
+.note{background:var(--note);border-color:var(--note-line)}
+.warn{background:var(--warn-soft);border:2px solid var(--warn)}
+.tag{display:inline-block;font-size:.75rem;font-weight:800;border-radius:.4rem;padding:.05rem .4rem;background:#eef1f6;border:1px solid #8a96aa;color:#2a3446}
+label.f{display:block;font-weight:800;margin:.6rem 0 .2rem}
+input[type=text],input[type=date],input[type=number],select,textarea{width:100%;font:inherit;min-height:2.8rem;border:2px solid #758c83;border-radius:.6rem;padding:.4rem .55rem;background:#fff;color:var(--ink)}
+textarea{min-height:4.2rem;resize:vertical}
+.grid2{display:grid;grid-template-columns:1fr;gap:0 .8rem}
+@media (min-width:620px){.grid2{grid-template-columns:1fr 1fr}}
+.radios{display:flex;flex-wrap:wrap;gap:.35rem;margin:.2rem 0 .4rem}
+.radios label{display:flex;align-items:center;gap:.35rem;border:2px solid var(--line);border-radius:.6rem;padding:.35rem .6rem;min-height:2.6rem;cursor:pointer;background:#fff}
+.radios label:has(input:checked){border-color:var(--green);background:var(--green-soft);font-weight:800}
+.radios input{accent-color:var(--green);width:1.1rem;height:1.1rem}
+.chk{display:flex;gap:.6rem;align-items:flex-start;font-weight:700;margin:.5rem 0}
+.chk input{width:1.3rem;height:1.3rem;margin-top:.15rem;accent-color:var(--green);flex:none}
+.btn{font:inherit;font-weight:800;min-height:2.8rem;padding:.45rem .9rem;border-radius:.65rem;border:2px solid var(--green);background:var(--green);color:#fff;cursor:pointer}
+.btn.sec{background:#fff;color:var(--green)}
+.btn.danger{border-color:var(--warn);background:#fff;color:var(--warn)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.row{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center}
+.task{border:1px solid var(--line);border-radius:.8rem;padding:.8rem;margin:.6rem 0;background:#fbfcfa}
+.sw{font-variant-numeric:tabular-nums;font-weight:900;font-size:1.25rem;min-width:4.5rem}
+.sw.run{color:var(--warn)}
+table{border-collapse:collapse;width:100%;font-size:.86rem}
+th,td{border:1px solid var(--line);padding:.35rem .45rem;text-align:left;vertical-align:top}
+thead th{background:#eef3f0}
+.tbl{overflow-x:auto}
+.out{white-space:pre-wrap;border:2px solid var(--green);background:var(--green-soft);border-radius:.7rem;padding:.8rem;font-size:.95rem}
+.status{min-height:1.4rem;font-weight:800;color:var(--green)}
+.err{color:var(--warn);font-weight:800;min-height:1.4rem}
+:focus-visible{outline:3px solid #b06a00;outline-offset:2px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <p class="small muted" style="font-weight:800;margin:0">「홈스텝(Home Step)」 · 진행자용</p>
+  <h1>보호자 시연·인터뷰 기록 도구 v0.3 (12월 통과 기준 판정 추가)</h1>
+  <p class="small muted">12월 가족·지인을 제외한 보호자 10명 추가 인터뷰(지불 의향 질문 포함) + 웹 MVP 시연 반응 → 활동보고서 【채울 곳 12】. 대상 시제품: 웹 MVP v0.2 (2026-11-29)</p>
+</header>
+
+<div class="card warn">
+  <h2 style="color:var(--warn)">기록 규칙</h2>
+  <ul style="margin:.2rem 0 0;padding-left:1.2rem">
+    <li><strong>실제로 한 시연만 기록</strong>합니다. 시연일은 오늘 이후로 쓸 수 없습니다.</li>
+    <li><strong>목표와 실제를 구분</strong>합니다. 목표 10명은 모집 목표이며, 실적은 아래 요약의 실제 인원만 씁니다.</li>
+    <li><strong>예정을 완료로 쓰지 않습니다.</strong> 미응답·미시도·미확인은 0이나 긍정·부정으로 바꾸지 않습니다.</li>
+    <li>참가자 코드·실시일·역할·응답 요지를 기록합니다. 이름·연락처·주소·병력·식별 가능한 인용은 입력하지 마세요. CSV는 접근 제한된 곳에 보관하세요. 녹음하지 않습니다.</li>
+    <li>환자에게 동작을 시키거나 병원에 실제 전화를 걸지 않습니다.</li>
+    <li>내부 점검, 링크만 전달, 같은 사람 반복은 시연 실적에서 뺍니다.</li>
+  </ul>
+</div>
+
+<form id="f" class="card" onsubmit="return false" autocomplete="off">
+  <h2>1. 동의와 참가자</h2>
+  <p class="small card note" style="margin:0 0 .4rem">참가자 코드·실시일·역할·응답 요지를 기록합니다. 이름·연락처·주소·병력·식별 가능한 인용은 입력하지 마세요. CSV는 접근 제한된 곳에 보관하세요.</p>
+  <label class="chk"><input type="checkbox" name="consent" id="consent"><span>위 기록 범위를 설명하고 구두 동의를 받았습니다 (녹음 없음)</span></label>
+  <div class="grid2">
+    <div>
+      <label class="f" for="code">참가자 코드 (영문·숫자만)</label>
+      <input type="text" id="code" name="code" maxlength="10" placeholder="P01" pattern="[A-Za-z0-9-]{1,10}">
+      <p class="small muted" style="margin:.2rem 0 0">같은 사람은 같은 참가자 코드를 사용하세요. 시연과 추가 인터뷰는 각각 실제 실시일을 기록하며, 집계별로 한 명으로 셉니다.</p>
+    </div>
+    <div>
+      <label class="f" for="date">시연일(시연한 경우)</label>
+      <input type="date" id="date" name="date">
+    </div>
+    <div>
+      <label class="f" for="version">시제품 버전(시연한 경우)</label>
+      <input type="text" id="version" name="version" value="웹 MVP v0.2" maxlength="30">
+    </div>
+    <div>
+      <label class="f" for="kind">기록 구분</label>
+      <select id="kind" name="kind">
+        <option value="실제 시연·인터뷰">실제 시연·인터뷰</option>
+        <option value="내부 점검">내부 점검 (실적 제외)</option>
+        <option value="링크만 전달">링크만 전달 (실적 제외)</option>
+      </select>
+    </div>
+  </div>
+  <label class="f">관계</label>
+  <div class="radios" data-name="rel">
+    <label><input type="radio" name="rel" value="가족 보호자">가족 보호자</label>
+    <label><input type="radio" name="rel" value="요양보호사">요양보호사</label>
+    <label><input type="radio" name="rel" value="간호사·기타">간호사·기타</label>
+  </div>
+  <label class="f">진행자의 가족·지인인가요? <span class="small muted">(사업계획서: 가족·지인을 뺀 보호자 표본)</span></label>
+  <div class="radios">
+    <label><input type="radio" name="kin" value="아니요">아니요</label>
+    <label><input type="radio" name="kin" value="예">예 (따로 집계)</label>
+  </div>
+  <label class="f">적격 여부 — 천안·아산 뇌졸중 퇴원 가정의 보호자인가요?</label>
+  <div class="radios">
+    <label><input type="radio" name="elig" value="예">예</label>
+    <label><input type="radio" name="elig" value="아니요">아니요</label>
+    <label><input type="radio" name="elig" value="모름">모름</label>
+  </div>
+  <label class="f">시연 유형</label>
+  <div class="radios">
+    <label><input type="radio" name="mode" value="진행자 시연">진행자 시연</label>
+    <label><input type="radio" name="mode" value="직접 조작">직접 조작</label>
+    <label><input type="radio" name="mode" value="인터뷰만">인터뷰만</label>
+  </div>
+  <label class="chk"><input type="checkbox" name="done" id="done"><span>이 회차를 실제로 마쳤습니다 (예정·약속만 된 경우 저장하지 않습니다)</span></label>
+  <label class="chk" id="saw-row"><input type="checkbox" name="saw" id="saw"><span>참가자가 대상 버전(v0.2) 화면을 실제로 봤습니다 <span class="small muted">(진행자 시연·직접 조작이면 필수)</span></span></label>
+  <label class="chk"><input type="checkbox" name="ivdone" id="ivdone"><span>추가 인터뷰를 완료했습니다 <span class="small muted">(2026년 12월 추가 인터뷰 집계에 필요)</span></span></label>
+  <label class="f" for="ivDate">추가 인터뷰 완료일 <span class="small muted">(위 칸을 체크하면 필수)</span></label>
+  <input type="date" id="ivDate" name="ivDate" style="max-width:14rem">
+
+  <h2 style="margin-top:1.2rem">2. 짧은 인터뷰 <span class="tag">응답 요지</span></h2>
+  <p class="small muted">상세 건강정보·식별 단서 없이 요지만 적습니다.</p>
+  <label class="f" for="iv1">퇴원 후 첫 3주에 해결하기 어려웠던 일</label>
+  <textarea id="iv1" name="iv1"></textarea>
+  <label class="f" for="iv2">기존 안내·통합돌봄 이용 경험</label>
+  <textarea id="iv2" name="iv2"></textarea>
+  <label class="f" for="iv3">지금 쓰는 대안과 그 비용·부담</label>
+  <textarea id="iv3" name="iv3"></textarea>
+  <label class="f">가장 필요한 기능</label>
+  <div class="radios">
+    <label><input type="radio" name="need" value="①퇴원 길잡이">①퇴원 길잡이</label>
+    <label><input type="radio" name="need" value="②가정 돌봄·동작">②가정 돌봄·동작</label>
+    <label><input type="radio" name="need" value="③기관 연결">③기관 연결</label>
+    <label><input type="radio" name="need" value="미응답" checked>미응답</label>
+  </div>
+  <label class="f" for="needMemo">필요 기능 메모</label>
+  <input type="text" id="needMemo" name="needMemo">
+  <label class="f" for="prob">문제 심각도 — “퇴원 후 첫 3주, ‘오늘 무엇을 어떤 순서로’ 할지 몰라 겪은 어려움은 얼마나 컸나요?” (1 전혀 없음 ~ 5 매우 컸음) <span class="small muted">[통과 기준: 4점 이상 7명]</span></label>
+  <select id="prob" name="prob" style="max-width:10rem"><option value="">미응답</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select>
+
+  <div id="task-area" hidden>
+    <h2 style="margin-top:1.2rem">3. 직접 조작 과제 (웹 MVP v0.2에서 할 수 있는 것만)</h2>
+    <p class="small muted">시연 유형이 “직접 조작”일 때만 기록합니다. 진행자가 정한 가상 사례로 진행하고, 실제 환자 정보는 입력하지 않게 합니다. 진행자 시연은 반응만 기록합니다.</p>
+    <p class="small muted">결과: 무도움 성공 / 도움 후 완료 / 중단 / 시간초과 / 미시도 / 접속 실패. 시작 건(무도움·도움 후·중단·시간초과)을 분모로 집계합니다.</p>
+    <div id="tasks"></div>
+  </div>
+
+  <h2 style="margin-top:1.2rem">4. 반응</h2>
+  <label class="f">화면별 도움 여부</label>
+  <div id="screens"></div>
+  <label class="f">다시 쓸 의향</label>
+  <div class="radios">
+    <label><input type="radio" name="reuse" value="예">예</label>
+    <label><input type="radio" name="reuse" value="아니요">아니요</label>
+    <label><input type="radio" name="reuse" value="모름">모름</label>
+    <label><input type="radio" name="reuse" value="미응답" checked>미응답</label>
+  </div>
+  <label class="f">해법 공감 — “멈춤 신호 → 상태 확인 → 오늘의 할 일 순서의 단계별 안내가 실제 돌봄에 도움이 되겠다고 보시나요?” <span class="small muted">[통과 기준: 예 7명]</span></label>
+  <div class="radios"><label><input type="radio" name="sol" value="예">예</label><label><input type="radio" name="sol" value="아니요">아니요</label><label><input type="radio" name="sol" value="모름">모름</label><label><input type="radio" name="sol" value="미응답" checked>미응답</label></div>
+  <div class="grid2">
+    <div>
+      <label class="f" for="conf0">돌봄 자신감 — 시연 전 (5점)</label>
+      <select id="conf0" name="conf0"><option value="">미응답</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select>
+    </div>
+    <div>
+      <label class="f" for="conf1">돌봄 자신감 — 시연 후 (5점)</label>
+      <select id="conf1" name="conf1"><option value="">미응답</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select>
+    </div>
+  </div>
+
+  <h2 style="margin-top:1.2rem">5. 지불 의향과 병원 QR</h2>
+  <div class="card note small" style="margin-bottom:.5rem">질문: “홈스텝은 <strong>기본 무료, 선택 유료 월 5천원</strong>을 생각하고 있습니다. 보호자 선택 유료 월 5천원이라면 쓰시겠어요?” — 응답은 이용료 가정 탐색이며 결제·유료 전환 의향이 아닙니다.</div>
+  <div class="radios">
+    <label><input type="radio" name="pay" value="있음">있음</label>
+    <label><input type="radio" name="pay" value="없음">없음</label>
+    <label><input type="radio" name="pay" value="조건부">조건부</label>
+    <label><input type="radio" name="pay" value="미정">미정</label>
+    <label><input type="radio" name="pay" value="미응답" checked>미응답</label>
+  </div>
+  <label class="f" for="payWhy">이유 / 조건</label>
+  <textarea id="payWhy" name="payWhy"></textarea>
+  <label class="f" for="payAccept">수용 가능한 가격 또는 조건 (응답 그대로)</label>
+  <input type="text" id="payAccept" name="payAccept">
+  <label class="f">병원이 퇴원 때 QR로 주면 쓰시겠어요?</label>
+  <div class="radios">
+    <label><input type="radio" name="qr" value="예">예</label>
+    <label><input type="radio" name="qr" value="아니요">아니요</label>
+    <label><input type="radio" name="qr" value="모름">모름</label>
+    <label><input type="radio" name="qr" value="미응답" checked>미응답</label>
+  </div>
+  <label class="f" for="qrWhy">QR 관련 메모</label>
+  <input type="text" id="qrWhy" name="qrWhy">
+  <label class="f">출시 알림 — “정식으로 나오면 알림을 받아 보시겠어요?” <span class="small muted">[통과 기준: 예 3명] 연락처는 이 도구에 적지 않습니다. 원하면 본인이 출시 알림 신청 페이지에서 직접 신청합니다.</span></label>
+  <div class="radios"><label><input type="radio" name="notify" value="예">예</label><label><input type="radio" name="notify" value="아니요">아니요</label><label><input type="radio" name="notify" value="모름">모름</label><label><input type="radio" name="notify" value="미응답" checked>미응답</label></div>
+
+  <p class="err" id="err" role="alert"></p>
+  <div class="row">
+    <button class="btn" type="button" id="saveRec">이 회차 저장</button>
+    <button class="btn sec" type="button" id="clearForm">입력 비우기</button>
+  </div>
+  <p class="status" id="saved" role="status"></p>
+</form>
+
+<div class="card">
+  <h2>저장된 회차 <span class="small muted" id="cnt"></span></h2>
+  <label class="chk"><input type="checkbox" id="persist"><span>이 기기에도 보관 (localStorage) — 끄면 이 탭을 닫을 때 사라집니다</span></label>
+  <p class="small muted">02만으로 보관하지 말고, 회차가 끝나면 CSV로 내려받아 접근 제한된 익명 기록표에 옮기세요.</p>
+  <div class="tbl"><table id="list"><thead><tr><th>코드</th><th>실시일</th><th>구분</th><th>유형</th><th>관계</th><th>가족·지인</th><th>적격</th><th>지불 의향</th><th></th></tr></thead><tbody></tbody></table></div>
+  <div class="row" style="margin-top:.6rem">
+    <button class="btn" type="button" id="csv">CSV로 내려받기</button>
+    <button class="btn danger" type="button" id="wipe">모든 기록 지우기</button>
+  </div>
+</div>
+
+<div class="card">
+  <h2>요약</h2>
+  <label class="f" for="aggVer">집계 버전 (이 버전 기록만 시연 인원에 셉니다)</label>
+  <input type="text" id="aggVer" value="웹 MVP v0.2" maxlength="30" style="max-width:16rem">
+  <label class="f" for="refDate">제출 기준일 (이 날까지 실시한 시연만 셉니다)</label>
+  <input type="date" id="refDate" style="max-width:14rem">
+  <div id="summary" style="margin-top:.6rem"></div>
+  <h3 style="margin-top:1rem">활동보고서 【채울 곳 12】 문장</h3>
+  <p class="small muted">시제품을 보여 준 인원: 실제 시연·인터뷰 · 동의 · 실제로 마침 · 진행자 시연/직접 조작(인터뷰만 제외) · 대상 버전 화면을 실제로 봄 · 집계 버전과 같은 시제품 버전 · 시연일 ≤ 제출 기준일 · 고유 코드. 2026년 12월 추가 인터뷰와 지불 의향·필요 기능: 추가 인터뷰 완료 · 완료일 2026-12-01~2026-12-31(제출 기준일 이후 제외) · 적격 “예” · 가족·지인 아님 · 고유 코드. 내부 점검·링크만 전달은 모두 빠집니다.</p>
+  <div class="out" id="sentence"></div>
+  <div class="row" style="margin-top:.5rem"><button class="btn sec" type="button" id="copySent">문장 복사</button><span class="status" id="copied" role="status"></span></div>
+</div>
+</div>
+
+<script>
+(function () {
+  'use strict';
+  var TASKS = [
+    '① 목적·범위를 자기 말로 설명 (진단이 아닌 기관 정보 안내, 가입 없음)',
+    '② 지역·퇴원 주차·기능 수준 선택 (담당 치료사 확인 문항 이해)',
+    '③ 퇴원 준비 항목·기관 문의 정보 찾기 (샘플 기관·공식 확인 경로)',
+    '④ 주차 할 일 체크 + 멈춤 신호 설명',
+    '⑤ 안내 문장을 복사하고, 공개 링크가 아직 없으며 선택 기관·진행 기록이 전달되지 않는다는 점을 설명'
+  ];
+  var OUTCOMES = ['무도움 성공', '도움 후 완료', '중단', '시간초과', '미시도', '접속 실패'];
+  var STARTED = ['무도움 성공', '도움 후 완료', '중단', '시간초과'];
+  var SCREENS = ['① 시작', '② 상태·지역', '③ 진료과·병원 찾기', '④ 3주 루틴', '⑤ 가족 공유'];
+  var PAY = ['있음', '조건부', '없음', '미정', '미응답'];
+  var KEY = 'homestep-demo-log-v0.2';
+  // 과제 세트 버전: 과제 문구가 바뀌면 올림. 현재 세트 기록만 과제 집계·제출 문장에 넣음
+  var TASK_SET = 'v0.2-r4';
+
+  function $(s, r) { return (r || document).querySelector(s); }
+  function $$(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function today() { var d = new Date(); var m = d.getMonth() + 1, day = d.getDate(); return d.getFullYear() + '-' + (m < 10 ? '0' : '') + m + '-' + (day < 10 ? '0' : '') + day; }
+  function radioVal(name) { var r = $('input[name="' + name + '"]:checked'); return r ? r.value : ''; }
+  function setRadio(name, v) { $$('input[name="' + name + '"]').forEach(function (r) { r.checked = r.value === v; }); }
+
+  // ---------- 과제·화면 입력 만들기 ----------
+  $('#tasks').innerHTML = TASKS.map(function (t, i) {
+    return '<div class="task" data-i="' + i + '"><h3>' + esc(t) + '</h3>' +
+      '<div class="radios">' + OUTCOMES.map(function (o) {
+        return '<label><input type="radio" name="t' + i + '" value="' + esc(o) + '"' + (o === '미시도' ? ' checked' : '') + '>' + esc(o) + '</label>';
+      }).join('') + '</div>' +
+      '<div class="row"><span class="sw" id="sw' + i + '">0:00</span>' +
+      '<button type="button" class="btn sec" data-sw="' + i + '">시작</button>' +
+      '<button type="button" class="btn sec" data-swr="' + i + '">초기화</button>' +
+      '<label class="small" style="display:flex;align-items:center;gap:.3rem">걸린 시간(초) <input type="number" min="0" step="1" id="sec' + i + '" style="width:6rem;min-height:2.4rem"></label></div>' +
+      '<label class="f small" for="stop' + i + '">멈춘 지점 메모</label><input type="text" id="stop' + i + '"></div>';
+  }).join('');
+  $('#screens').innerHTML = SCREENS.map(function (s, i) {
+    return '<div class="row" style="gap:.4rem"><span style="min-width:9rem;font-weight:700">' + esc(s) + '</span><div class="radios">' +
+      ['예', '아니요', '안 봄', '미응답'].map(function (v) {
+        return '<label><input type="radio" name="sc' + i + '" value="' + v + '"' + (v === '미응답' ? ' checked' : '') + '>' + v + '</label>';
+      }).join('') + '</div></div>';
+  }).join('');
+
+  // ---------- 스톱워치 ----------
+  var timers = {};
+  function fmt(s) { s = Math.max(0, Math.round(s)); return Math.floor(s / 60) + ':' + (s % 60 < 10 ? '0' : '') + (s % 60); }
+  function tick(i) {
+    var t = timers[i]; if (!t) return;
+    var sec = t.acc + (t.start ? (Date.now() - t.start) / 1000 : 0);
+    $('#sw' + i).textContent = fmt(sec);
+    $('#sec' + i).value = Math.round(sec);
+  }
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest ? e.target.closest('[data-sw],[data-swr]') : null;
+    if (!b) return;
+    var i;
+    if (b.hasAttribute('data-sw')) {
+      i = b.getAttribute('data-sw');
+      var t = timers[i] || (timers[i] = { acc: 0, start: 0, id: 0 });
+      if (t.start) { t.acc += (Date.now() - t.start) / 1000; t.start = 0; clearInterval(t.id); b.textContent = '다시 시작'; $('#sw' + i).classList.remove('run'); }
+      else { t.start = Date.now(); t.id = setInterval(function () { tick(i); }, 250); b.textContent = '멈춤'; $('#sw' + i).classList.add('run'); }
+      tick(i);
+    } else {
+      i = b.getAttribute('data-swr');
+      resetTimer(i);
+    }
+  });
+  function resetTimer(i) {
+    var t = timers[i]; if (t) clearInterval(t.id);
+    delete timers[i];
+    $('#sw' + i).textContent = '0:00'; $('#sw' + i).classList.remove('run');
+    $('#sec' + i).value = '';
+    var b = $('[data-sw="' + i + '"]'); if (b) b.textContent = '시작';
+  }
+
+  // 직접 조작일 때만 과제 칸 표시
+  function paintMode() {
+    var mode = radioVal('mode');
+    $('#task-area').hidden = mode !== '직접 조작';
+    var ivOnly = mode === '인터뷰만';
+    $('#date').disabled = ivOnly; $('#version').disabled = ivOnly;
+    if (ivOnly) { $('#date').value = ''; $('#version').value = ''; }
+    else {
+      if (!$('#date').value) $('#date').value = today();
+      if (!$('#version').value) $('#version').value = '웹 MVP v0.2';
+    }
+  }
+  $('#f').addEventListener('change', function (e) { if (e.target.name === 'mode') paintMode(); });
+
+  // ---------- 기록 ----------
+  function isObj(v) { return v !== null && typeof v === 'object' && !Array.isArray(v); }
+  function validShape(r) {
+    return isObj(r) && typeof r.id === 'string' && typeof r.code === 'string' && typeof r.date === 'string' &&
+      Array.isArray(r.tasks) && r.tasks.length === TASKS.length && r.tasks.every(isObj) &&
+      Array.isArray(r.screens) && r.screens.length === SCREENS.length;
+  }
+  var records = [];
+  var persist = false;
+  var dropped = 0;
+  try {
+    var raw = window.localStorage.getItem(KEY);
+    if (raw) {
+      var parsed = JSON.parse(raw);
+      if (Array.isArray(parsed)) { records = parsed.filter(validShape); dropped = parsed.length - records.length; }
+      persist = true;
+    }
+  } catch (e) { records = []; }
+  $('#persist').checked = persist;
+  // 저장 결과를 사실대로 돌려줌: 'device' | 'tab'
+  function store() {
+    try {
+      if (persist) { window.localStorage.setItem(KEY, JSON.stringify(records)); return 'device'; }
+      window.localStorage.removeItem(KEY); return 'tab';
+    } catch (e) { return 'tab'; }
+  }
+  function storeLabel(where) { return where === 'device' ? '이 기기에 저장했습니다.' : '현재 탭에서만 유지됩니다(탭을 닫으면 사라짐).'; }
+  $('#persist').addEventListener('change', function () {
+    persist = this.checked;
+    var w = store();
+    if (persist && w !== 'device') { persist = false; this.checked = false; }
+    $('#saved').textContent = '저장 위치: ' + storeLabel(w);
+  });
+
+  $('#date').max = today();
+  $('#date').value = today();
+  var editing = null;
+
+  function collect() {
+    var mode = radioVal('mode');
+    var r = {
+      id: editing || ('r' + Date.now()),
+      consent: $('#consent').checked,
+      code: $('#code').value.trim().toUpperCase(),
+      date: mode === '인터뷰만' ? '' : $('#date').value,
+      version: mode === '인터뷰만' ? '' : $('#version').value.trim(),
+      taskSet: TASK_SET,
+      kind: $('#kind').value,
+      rel: radioVal('rel'), kin: radioVal('kin'), elig: radioVal('elig'), mode: mode,
+      done: $('#done').checked,
+      saw: $('#saw').checked,
+      ivdone: $('#ivdone').checked,
+      ivDate: $('#ivDate').value,
+      iv1: $('#iv1').value.trim(), iv2: $('#iv2').value.trim(), iv3: $('#iv3').value.trim(),
+      need: radioVal('need') || '미응답', needMemo: $('#needMemo').value.trim(),
+      payAccept: $('#payAccept').value.trim(),
+      tasks: TASKS.map(function (t, i) {
+        if (mode !== '직접 조작') return { o: '미시도', s: '', m: '' };
+        return { o: radioVal('t' + i) || '미시도', s: $('#sec' + i).value, m: $('#stop' + i).value.trim() };
+      }),
+      screens: SCREENS.map(function (s, i) { return radioVal('sc' + i) || '미응답'; }),
+      reuse: radioVal('reuse') || '미응답',
+      conf0: $('#conf0').value, conf1: $('#conf1').value,
+      pay: radioVal('pay') || '미응답', payWhy: $('#payWhy').value.trim(),
+      qr: radioVal('qr') || '미응답', qrWhy: $('#qrWhy').value.trim(),
+      prob: $('#prob').value, sol: radioVal('sol') || '미응답', notify: radioVal('notify') || '미응답'
+    };
+    return r;
+  }
+  function validate(r) {
+    var e = [];
+    if (!r.consent) e.push('동의 확인');
+    if (!/^[A-Z0-9-]{1,10}$/.test(r.code)) e.push('참가자 코드(영문·숫자 1~10자, 이름 금지)');
+    var demoMode = r.mode === '진행자 시연' || r.mode === '직접 조작';
+    if (demoMode) {
+      if (!r.date) e.push('시연일');
+      else if (r.date > today()) e.push('시연일이 오늘 이후입니다 — 예정은 기록하지 않습니다');
+      if (!r.version) e.push('시제품 버전');
+    }
+    if (r.mode === '인터뷰만' && !(r.ivdone && r.ivDate)) e.push('인터뷰만인 회차는 “추가 인터뷰를 완료했습니다”와 완료일이 필요합니다');
+    if (!r.rel) e.push('관계');
+    if (!r.kin) e.push('가족·지인 여부');
+    if (!r.elig) e.push('적격 여부');
+    if (!r.mode) e.push('시연 유형');
+    if (!r.done) e.push('실제로 마쳤다는 확인');
+    if ((r.mode === '진행자 시연' || r.mode === '직접 조작') && !r.saw) e.push('대상 버전 화면을 실제로 봤다는 확인');
+    if (r.ivdone && !r.ivDate) e.push('추가 인터뷰 완료일');
+    if (r.ivDate && r.ivDate > today()) e.push('추가 인터뷰 완료일이 오늘 이후입니다 — 예정은 기록하지 않습니다');
+    return e;
+  }
+  function clearForm() {
+    $('#f').reset();
+    $('#date').value = today();
+    $('#version').value = '웹 MVP v0.2';
+    TASKS.forEach(function (t, i) { resetTimer(i); });
+    editing = null;
+    $('#saveRec').textContent = '이 회차 저장';
+    $('#err').textContent = '';
+    paintMode();
+  }
+  $('#clearForm').addEventListener('click', function () { clearForm(); $('#saved').textContent = ''; });
+  $('#saveRec').addEventListener('click', function () {
+    var r = collect();
+    var e = validate(r);
+    if (e.length) { $('#err').textContent = '확인 필요: ' + e.join(' · '); $('#saved').textContent = ''; return; }
+    r.id = 'r' + Date.now() + '-' + records.length; // 기존 기록은 덮어쓰지 않고 항상 새 회차로 추가
+    records.push(r);
+    var where = store(); render();
+    clearForm();
+    $('#saved').textContent = r.code + ' 회차를 기록했습니다 — ' + storeLabel(where);
+  });
+
+  function loadToForm(r) {
+    clearForm();
+    editing = null; // 불러온 값은 새 회차로 저장됨 (원래 기록 유지)
+    $('#consent').checked = !!r.consent; $('#code').value = r.code; $('#date').value = r.date;
+    $('#version').value = r.version; $('#kind').value = r.kind;
+    setRadio('rel', r.rel); setRadio('kin', r.kin); setRadio('elig', r.elig); setRadio('mode', r.mode);
+    $('#saw').checked = !!r.saw; $('#ivdone').checked = !!r.ivdone; $('#ivDate').value = r.ivDate || '';
+    $('#done').checked = !!r.done; $('#iv1').value = r.iv1 || ''; $('#iv2').value = r.iv2 || ''; $('#iv3').value = r.iv3 || '';
+    setRadio('need', r.need || '미응답'); $('#needMemo').value = r.needMemo || ''; $('#payAccept').value = r.payAccept || '';
+    var sameSet = r.taskSet === TASK_SET; // 이전 과제 세트 결과는 새 회차로 옮기지 않음
+    r.tasks.forEach(function (t, i) {
+      if (!sameSet) return;
+      setRadio('t' + i, t.o); $('#sec' + i).value = t.s;
+      $('#sw' + i).textContent = t.s ? fmt(Number(t.s)) : '0:00';
+      if (t.s) timers[i] = { acc: Number(t.s), start: 0, id: 0 };
+      $('#stop' + i).value = t.m;
+    });
+    r.screens.forEach(function (v, i) { setRadio('sc' + i, v); });
+    setRadio('reuse', r.reuse); $('#conf0').value = r.conf0; $('#conf1').value = r.conf1;
+    setRadio('pay', r.pay); $('#payWhy').value = r.payWhy; setRadio('qr', r.qr); $('#qrWhy').value = r.qrWhy;
+    $('#prob').value = r.prob || ''; setRadio('sol', r.sol || '미응답'); setRadio('notify', r.notify || '미응답');
+    $('#saveRec').textContent = r.code + ' 새 회차로 저장 (원래 기록은 그대로)';
+    paintMode();
+    $('#f').scrollIntoView();
+  }
+  $('#list').addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b) return;
+    var id = b.getAttribute('data-id');
+    var r = records.filter(function (x) { return x.id === id; })[0]; if (!r) return;
+    if (b.hasAttribute('data-del')) {
+      if (!window.confirm(r.code + ' 회차를 지울까요?')) return;
+      records = records.filter(function (x) { return x.id !== id; });
+      store(); render();
+    } else { loadToForm(r); }
+  });
+  $('#wipe').addEventListener('click', function () {
+    if (!records.length || !window.confirm('저장된 회차를 모두 지울까요? CSV로 먼저 내려받았는지 확인하세요.')) return;
+    records = []; store(); render();
+  });
+
+  // ---------- 집계 ----------
+  function uniq(arr) {
+    var seen = {};
+    return arr.filter(function (r) { if (seen[r.code]) return false; seen[r.code] = true; return true; });
+  }
+  function base(r) { return r.kind === '실제 시연·인터뷰' && r.consent && r.done; }
+  // 시제품을 보여 준 인원: 진행자 시연/직접 조작, 모든 과제 접속 실패가 아닌 경우
+  function shownOk(r) {
+    if (!base(r)) return false;
+    if (r.mode !== '진행자 시연' && r.mode !== '직접 조작') return false;
+    if (!r.saw) return false;
+    if ((r.version || '').trim() !== aggVer()) return false;
+    if (!refDate() || !r.date || r.date > refDate()) return false;
+    return true;
+  }
+  function shownSet() { return uniq(records.filter(shownOk)); }
+  // 과제 집계: 시연 조건을 만족한 모든 회차 → 직접 조작 + 현재 과제 세트만 → 코드별 1회차
+  function taskRows() {
+    return uniq(records.filter(function (r) { return shownOk(r) && r.mode === '직접 조작' && r.taskSet === TASK_SET; }));
+  }
+  // 목록·CSV 표시용: 인터뷰만 회차는 시연일·시제품 버전을 비워 보여 줌 (원기록은 그대로)
+  function shownDate(r) { return r.mode === '인터뷰만' ? '' : (r.date || ''); }
+  function shownVer(r) { return r.mode === '인터뷰만' ? '' : (r.version || ''); }
+  // 12월 인터뷰 진척: 적격 "예" · 가족·지인 아님 · 실제로 마친 회차 (유형 무관)
+  function interviewSet() {
+    return uniq(records.filter(function (r) {
+      if (!(base(r) && r.ivdone && r.ivDate && r.elig === '예' && r.kin === '아니요')) return false;
+      if (r.ivDate < '2026-12-01' || r.ivDate > '2026-12-31') return false;
+      if (refDate() && r.ivDate > refDate()) return false; // 제출 기준일 이후 완료분은 넣지 않음
+      return true;
+    }));
+  }
+  function countBy(arr, f, v) { return arr.filter(function (x) { return f(x) === v; }).length; }
+  function counted() { return shownSet(); }
+
+  function refDate() { var el = document.getElementById('refDate'); return el ? el.value : ''; }
+  function aggVer() { var el = document.getElementById('aggVer'); return el ? el.value.trim() : ''; }
+  function render() {
+    $('#cnt').textContent = '(' + records.length + '건)' + (dropped ? ' · 형식이 맞지 않아 불러오지 않은 기록 ' + dropped + '건' : '');
+    $('#list tbody').innerHTML = records.length ? records.map(function (r) {
+      return '<tr><td>' + esc(r.code) + '</td><td>' + (shownDate(r) ? '시연 ' + esc(shownDate(r)) : '') + (shownDate(r) && r.ivDate ? '<br>' : '') + (r.ivDate ? '인터뷰 완료 ' + esc(r.ivDate) : '') + '</td><td>' + esc(r.kind) + '</td><td>' + esc(r.mode) + '</td><td>' + esc(r.rel) + '</td><td>' + esc(r.kin) + '</td><td>' + esc(r.elig) + '</td><td>' + esc(r.pay) + '</td>' +
+        '<td><button type="button" class="btn sec" style="min-height:2.2rem;padding:.2rem .5rem" data-id="' + esc(r.id) + '">새 회차로 불러오기</button> ' +
+        '<button type="button" class="btn danger" style="min-height:2.2rem;padding:.2rem .5rem" data-del data-id="' + esc(r.id) + '">지우기</button></td></tr>';
+    }).join('') : '<tr><td colspan="9" class="muted">아직 저장된 회차가 없습니다.</td></tr>';
+
+    var S = shownSet(), I = interviewSet();
+    var n = S.length, m = I.length;
+    var directAll = S.filter(function (r) { return r.mode === '직접 조작'; });
+    var host = n - directAll.length;
+    // 과제 결과는 현재 과제 세트로 기록한 회차만
+    var direct = taskRows();
+    var dCodes = {}; direct.forEach(function (r) { dCodes[r.code] = true; });
+    var oldTaskSet = uniq(records.filter(function (r) { return shownOk(r) && r.mode === '직접 조작' && r.taskSet !== TASK_SET && !dCodes[r.code]; })).length;
+    var excl = {
+      internal: countBy(records, function (r) { return r.kind; }, '내부 점검'),
+      link: countBy(records, function (r) { return r.kind; }, '링크만 전달'),
+      ivOnly: uniq(records.filter(function (r) { return base(r) && r.mode === '인터뷰만'; })).length
+    };
+
+    var h = '';
+    h += '<p class="small"><strong>제출 기준일</strong>: ' + (refDate() ? esc(refDate()) : '미설정 — 시연 인원은 0으로 표시되며 제출용 문장을 만들지 않습니다') + ' · <strong>집계 버전</strong>: ' + esc(aggVer() || '미설정') + '</p>';
+    h += '<h3>시제품을 보여 준 인원</h3>';
+    h += '<p><strong>' + n + '명</strong> (진행자 시연 ' + host + ' · 직접 조작 ' + directAll.length + ')' +
+      ' · 이 중 가족·지인 ' + countBy(S, function (r) { return r.kin; }, '예') + '명 · 적격 “예” ' + countBy(S, function (r) { return r.elig; }, '예') + '명</p>';
+    h += '<p class="small">관계: 가족 보호자 ' + countBy(S, function (r) { return r.rel; }, '가족 보호자') + ' · 요양보호사 ' + countBy(S, function (r) { return r.rel; }, '요양보호사') + ' · 간호사·기타 ' + countBy(S, function (r) { return r.rel; }, '간호사·기타') + '</p>';
+    h += '<p class="small muted">시연 인원에서 제외: 인터뷰만 ' + excl.ivOnly + '명 · 내부 점검 ' + excl.internal + '건 · 링크만 전달 ' + excl.link + '건 (전체 저장 ' + records.length + '건)</p>';
+
+    h += '<h3>2026년 12월 추가 인터뷰 완료 적격 보호자(가족·지인 제외)</h3>';
+    h += '<p><strong>목표 10명</strong>(모집 목표) · <strong>실제 완료 ' + m + '명</strong> <span class="small muted">(추가 인터뷰 완료 · 완료일 2026-12-01~2026-12-31 · 적격 “예” · 가족·지인 아님 · 고유 코드)</span></p>';
+
+    // 직접 조작 과제
+    h += '<h3>직접 조작 참가자의 과제별 결과 (과제 세트 ' + TASK_SET + ' · ' + direct.length + '명)</h3>' + (oldTaskSet ? '<p class="small muted">이전 과제 세트로 기록한 직접 조작 ' + oldTaskSet + '명은 원기록에만 남기고 과제 집계에서 뺐습니다.</p>' : '') + '<div class="tbl"><table><thead><tr><th>과제</th><th>시작 건</th><th>무도움 성공</th><th>도움 후 완료</th><th>중단</th><th>시간초과</th><th>미시도</th><th>접속 실패</th></tr></thead><tbody>';
+    TASKS.forEach(function (t, i) {
+      var c = {}; OUTCOMES.forEach(function (o) { c[o] = 0; });
+      direct.forEach(function (r) { var o = r.tasks[i] && r.tasks[i].o; if (c[o] !== undefined) c[o]++; });
+      var st = STARTED.reduce(function (a, o) { return a + c[o]; }, 0);
+      var rate = st ? ' (' + Math.round(c['무도움 성공'] / st * 100) + '%)' : '';
+      h += '<tr><td>' + esc(t.split(' (')[0]) + '</td><td>' + st + '</td><td>' + c['무도움 성공'] + rate + '</td><td>' + c['도움 후 완료'] + '</td><td>' + c['중단'] + '</td><td>' + c['시간초과'] + '</td><td>' + c['미시도'] + '</td><td>' + c['접속 실패'] + '</td></tr>';
+    });
+    h += '</tbody></table></div><p class="small muted">% = 무도움 성공 ÷ 시작 건. 시작 건이 0이면 비율을 쓰지 않습니다. 진행자 시연은 과제 집계에 넣지 않습니다.</p>';
+
+    // 반응 (시제품을 보여 준 인원 기준, 반응별 유효 응답 수)
+    h += '<h3>반응 (시제품을 보여 준 ' + n + '명 기준)</h3><div class="tbl"><table><thead><tr><th>화면별 도움 여부</th><th>예</th><th>아니요</th><th>안 봄</th><th>미응답</th><th>유효 응답</th></tr></thead><tbody>';
+    SCREENS.forEach(function (s, i) {
+      var valid = S.filter(function (r) { return r.screens[i] === '예' || r.screens[i] === '아니요'; }).length;
+      h += '<tr><td>' + esc(s) + '</td>' + ['예', '아니요', '안 봄', '미응답'].map(function (v) { return '<td>' + countBy(S, function (r) { return r.screens[i]; }, v) + '</td>'; }).join('') + '<td>' + valid + '</td></tr>';
+    });
+    h += '</tbody></table></div>';
+    var reuseYes = countBy(S, function (r) { return r.reuse; }, '예');
+    var reuseValid = S.filter(function (r) { return r.reuse !== '미응답'; }).length;
+    h += '<p><strong>다시 쓸 의향</strong>: 예 ' + reuseYes + ' · 아니요 ' + countBy(S, function (r) { return r.reuse; }, '아니요') + ' · 모름 ' + countBy(S, function (r) { return r.reuse; }, '모름') + ' · 미응답 ' + countBy(S, function (r) { return r.reuse; }, '미응답') + ' (유효 응답 ' + reuseValid + ')</p>';
+    var confPairs = S.filter(function (r) { return r.conf0 && r.conf1; });
+    var up = confPairs.filter(function (r) { return Number(r.conf1) > Number(r.conf0); }).length;
+    var same = confPairs.filter(function (r) { return Number(r.conf1) === Number(r.conf0); }).length;
+    h += '<p><strong>돌봄 자신감 변화(5점)</strong>: 오름 ' + up + ' · 같음 ' + same + ' · 내림 ' + (confPairs.length - up - same) + ' (유효 응답 = 전·후 모두 응답 ' + confPairs.length + '명)</p>';
+    var qrValid = S.filter(function (r) { return r.qr !== '미응답'; }).length;
+    h += '<p><strong>병원 퇴원 QR로 받으면 쓰겠다</strong>: ' + ['예', '아니요', '모름', '미응답'].map(function (v) { return v + ' ' + countBy(S, function (r) { return r.qr; }, v); }).join(' · ') + ' (유효 응답 ' + qrValid + ')</p>';
+
+    // 지불 의향 (12월 인터뷰 집합 기준)
+    var payC = {}; PAY.forEach(function (p) { payC[p] = countBy(I, function (r) { return r.pay; }, p); });
+    var payValid = m - payC['미응답'];
+    h += '<h3>지불 의향 — 보호자 선택 유료 월 5천원 (2026년 12월 추가 인터뷰 완료 적격 보호자 ' + m + '명 기준)</h3>';
+    h += '<p>' + PAY.map(function (p) { return p + ' ' + payC[p]; }).join(' · ') + ' (유효 응답 ' + payValid + ')<br><span class="small muted">이용료 가정 탐색이며 결제·유료 전환 의향이 아닙니다.</span></p>';
+    var needs = ['①퇴원 길잡이', '②가정 돌봄·동작', '③기관 연결'];
+    h += '<p class="small"><strong>가장 필요한 기능</strong>: ' + needs.map(function (v) { return v + ' ' + countBy(I, function (r) { return r.need; }, v); }).join(' · ') + ' · 미응답 ' + countBy(I, function (r) { return r.need || '미응답'; }, '미응답') + '</p>';
+    // 12월 통과 기준 판정 (활동보고서 3-4·원포트 계획: 문제 7명↑ 4점↑, 해법 7명↑, 지불 1명↑·알림 3명↑)
+    var probHi = I.filter(function (r) { return Number(r.prob) >= 4; }).length;
+    var probValid = I.filter(function (r) { return r.prob; }).length;
+    var solYes = countBy(I, function (r) { return r.sol || '미응답'; }, '예');
+    var notifyYes = countBy(I, function (r) { return r.notify || '미응답'; }, '예');
+    var crit = [
+      ['문제 심각도 4점 이상', probHi, 7, '유효 응답 ' + probValid],
+      ['해법 공감 “예”', solYes, 7, ''],
+      ['지불 의향 “있음”', payC['있음'], 1, '조건부 ' + payC['조건부'] + '명은 따로 적음'],
+      ['출시 알림 “예”', notifyYes, 3, '']
+    ];
+    var allOk = crit.every(function (c) { return c[1] >= c[2]; });
+    h += '<h3>12월 통과 기준 판정 (12월 추가 인터뷰 완료 적격 보호자 ' + m + '명 기준)</h3><div class="tbl"><table><thead><tr><th>기준</th><th>실제</th><th>목표</th><th>판정</th><th>비고</th></tr></thead><tbody>' +
+      crit.map(function (c) { return '<tr><td>' + c[0] + '</td><td>' + c[1] + '명</td><td>' + c[2] + '명 이상</td><td><strong>' + (c[1] >= c[2] ? '충족' : '미달') + '</strong></td><td class="small">' + esc(c[3]) + '</td></tr>'; }).join('') +
+      '</tbody></table></div><p><strong>종합: ' + (m === 0 ? '아직 판정할 인터뷰 없음' : (allOk ? '4개 기준 모두 충족' : '미달 기준 있음 — 미달 항목과 이유를 사업계획서에 사실대로 적습니다')) + '</strong> <span class="small muted">(인원이 10명에 못 미쳐도 실제 인원 그대로 판정합니다)</span></p>';
+    $('#summary').innerHTML = h;
+
+    // 【채울 곳 12】 문장
+    var s, ready = false;
+    if (!refDate()) {
+      s = '제출 기준일을 설정한 뒤 제출용 문장을 생성하세요.';
+    } else if (!aggVer()) {
+      s = '집계 버전을 입력한 뒤 제출용 문장을 생성하세요.';
+    } else if (n === 0 && m === 0) {
+      s = '제출 기준일까지 확인된 보호자 시연 인원과 반응 자료는 없다. 12월에 가족·지인을 제외한 보호자 10명 추가 인터뷰를 진행하고 지불 의향을 확인할 예정이다.';
+    } else {
+      var parts = [];
+      if (n) {
+        var dates = S.map(function (r) { return r.date; }).sort();
+        var versions = [];
+        S.forEach(function (r) { if (versions.indexOf(r.version) < 0) versions.push(r.version); });
+        var when = dates[0] === dates[dates.length - 1] ? dates[0] : dates[0] + '~' + dates[dates.length - 1];
+        parts.push(when + ' ' + versions.join('·') + ' 시제품 시연 ' + n + '명(진행자 시연 ' + host + '명·직접 조작 ' + directAll.length + '명).');
+        var helpful = SCREENS.map(function (sc, i) {
+          var valid = S.filter(function (r) { return r.screens[i] === '예' || r.screens[i] === '아니요'; }).length;
+          var y = countBy(S, function (r) { return r.screens[i]; }, '예');
+          return valid ? sc.split(' ')[0] + ' ' + y + '/' + valid + '명' : null;
+        }).filter(Boolean);
+        if (helpful.length) parts.push('화면별로 “도움이 됐다”고 답한 인원은 ' + helpful.join(', ') + '이다(화면별 유효 응답 기준).');
+        if (reuseValid) parts.push('반응 응답 ' + reuseValid + '명 중 ' + reuseYes + '명이 다시 쓰겠다고 답했다.');
+        if (direct.length) {
+          var ts = TASKS.map(function (t, i) {
+            var st = 0, ok = 0;
+            direct.forEach(function (r) { var o = r.tasks[i] && r.tasks[i].o; if (STARTED.indexOf(o) >= 0) st++; if (o === '무도움 성공') ok++; });
+            return st ? (t.charAt(0) + ' ' + ok + '/' + st + '명') : null;
+          }).filter(Boolean);
+          if (ts.length) parts.push('직접 조작 과제를 도움 없이 끝낸 인원은 ' + ts.join(', ') + '이다(시작한 인원 기준).');
+        }
+      } else {
+        parts.push('제출 기준일까지 확인된 보호자 시연 인원은 없다.');
+      }
+      parts.push('2026년 12월 추가 인터뷰 완료 적격 보호자(가족·지인 제외)는 목표 10명 중 ' + m + '명 완료' + (m < 10 ? '했고, 남은 ' + (10 - m) + '명은 진행할 예정이다.' : '했다.'));
+      if (payValid) parts.push('‘기본 무료, 선택 유료 월 5천원’ 가정의 지불 의향은 유효 응답 ' + payValid + '명 중 있음 ' + payC['있음'] + '명·조건부 ' + payC['조건부'] + '명·없음 ' + payC['없음'] + '명·미정 ' + payC['미정'] + '명이다(이용료 가정 탐색이며 결제 의향이 아님).');
+      else if (m) parts.push('지불 의향은 아직 유효 응답이 없다.');
+      s = parts.join(' ');
+    }
+    if (refDate() && aggVer()) ready = true;
+    $('#sentence').textContent = s;
+    $('#copySent').disabled = !ready;
+    if (!ready) $('#copied').textContent = '';
+  }
+
+  $('#copySent').addEventListener('click', function () {
+    if (this.disabled) return;
+    var text = $('#sentence').textContent;
+    function done(ok) { $('#copied').textContent = ok ? '복사했습니다.' : '자동 복사가 안 됩니다. 문장을 길게 눌러 복사하세요.'; }
+    function fallback() {
+      try {
+        var ta = document.createElement('textarea'); ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+        document.body.appendChild(ta); ta.select(); var ok = document.execCommand('copy'); document.body.removeChild(ta); done(ok);
+      } catch (e) { done(false); }
+    }
+    try {
+      if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).then(function () { done(true); }, fallback);
+      else fallback();
+    } catch (e) { fallback(); }
+  });
+
+  // ---------- CSV ----------
+  // 스프레드시트 수식 해석 방지: = + - @ 로 시작하면 앞에 ' 를 붙임
+  function csvCell(v) {
+    v = String(v == null ? '' : v);
+    if (/^[=+\-@\t\r]/.test(v)) v = "'" + v;
+    return /[",\n\r]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v;
+  }
+  $('#csv').addEventListener('click', function () {
+    var ids = {}; shownSet().forEach(function (r) { ids[r.id] = true; });
+    var ivIds = {}; interviewSet().forEach(function (r) { ivIds[r.id] = true; });
+    var head = ['참가자코드', '시연일', '시제품버전', '기록구분', '시연인원_집계', '12월인터뷰_집계', '동의확인', '실시확인', '대상버전화면봄', '추가인터뷰진행', '관계', '가족지인', '적격', '시연유형', '과제버전', '인터뷰완료일', '제출기준일', '집계버전', '인터뷰_첫3주어려움', '인터뷰_기존안내통합돌봄', '인터뷰_대안과비용부담', '가장필요한기능', '필요기능_메모'];
+    TASKS.forEach(function (t, i) { var k = '과제' + (i + 1); head.push(k + '_결과', k + '_초', k + '_멈춘지점'); });
+    SCREENS.forEach(function (s, i) { head.push('화면' + (i + 1) + '_도움'); });
+    head.push('다시쓸의향', '자신감_전', '자신감_후', '지불의향_월5천원', '지불_이유조건', '수용가격_조건', '병원QR', 'QR_메모', '문제심각도_5점', '해법공감', '출시알림');
+    var rows = [head];
+    records.forEach(function (r) {
+      var row = [r.code, shownDate(r), shownVer(r), r.kind, ids[r.id] ? '예' : '아니요', ivIds[r.id] ? '예' : '아니요', r.consent ? '예' : '아니요', r.done ? '예' : '아니요', r.saw ? '예' : '아니요', r.ivdone ? '예' : '아니요', r.rel, r.kin, r.elig, r.mode, r.taskSet || '(기록 없음)', r.ivDate || '', refDate(), aggVer(), r.iv1, r.iv2, r.iv3 || '', r.need || '미응답', r.needMemo || ''];
+      r.tasks.forEach(function (t) { row.push(t.o, t.s, t.m); });
+      r.screens.forEach(function (v) { row.push(v); });
+      row.push(r.reuse, r.conf0 || '미응답', r.conf1 || '미응답', r.pay, r.payWhy, r.payAccept || '', r.qr, r.qrWhy, r.prob || '미응답', r.sol || '미응답', r.notify || '미응답');
+      rows.push(row);
+    });
+    var csv = '\uFEFF' + rows.map(function (row) { return row.map(csvCell).join(','); }).join('\r\n');
+    try {
+      var blob = new Blob([csv], { type: 'text/csv;charset=utf-8' });
+      var a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = '홈스텝-시연기록-' + today().replace(/-/g, '') + '.csv';
+      document.body.appendChild(a); a.click(); document.body.removeChild(a);
+      setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
+    } catch (e) { window.alert('이 브라우저에서는 내려받기가 안 됩니다.'); }
+  });
+
+  $('#aggVer').addEventListener('input', render);
+  $('#refDate').addEventListener('change', render);
+  paintMode();
+  render();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>모두의 창업 12월</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&family=Noto+Sans+KR:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: 한 사람의 창업 일정표, 마감이 먼저 보이게
+   IDEA 역 출발 시각표처럼 날짜가 크게 걸린 12월 운행표
+   PICTURE 12월 1~31일 한 줄 띠: 단계 기간, 빨간 마감 표시, 오늘 선
+   COLOUR 흰 바탕, 검정 글자, 신호 빨강 #e4002b는 마감·오늘에만, 회색 하나
+   TYPE Archivo 넓은 800 숫자 + Noto Sans KR 본문
+   LAYOUT 위: 제목과 다음 마감 숫자 / 띠 전체 폭 / 아래: 할 일 목록(큰 날짜) 옆에 통과 기준. 폰에서는 한 줄씩 */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e0e0e);--ink:light-dark(#111111,#f2f2f2);--grey:light-dark(#8a8a8a,#8f8f8f);--line:light-dark(#d9d9d9,#2c2c2c);--soft:light-dark(#f3f3f3,#1a1a1a);--red:#e4002b;--done:light-dark(#111111,#e8e8e8)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.num{font-family:Archivo,"Noto Sans KR",sans-serif;font-stretch:112%;font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+header.band{border-top:10px solid var(--ink);padding-bottom:12px}
+.top{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:end}
+h1{font-size:clamp(32px,5vw,50px);line-height:1.05;letter-spacing:-.02em;margin:0;text-wrap:balance;font-weight:800}
+.lede{margin:10px 0 0;max-width:62ch;font-size:17px}
+.next{text-align:right}
+.next .num{font-size:clamp(56px,9vw,104px);line-height:.9;color:var(--red);display:block}
+.next span{font-size:15px}
+h2{font-size:22px;margin:0 0 14px;font-weight:800;letter-spacing:-.01em}
+/* 띠 */
+.rail{position:relative;margin-top:8px}
+.days{position:relative;height:26px;border-bottom:3px solid var(--ink)}
+.days b{position:absolute;bottom:4px;transform:translateX(-50%);font-size:13px;font-weight:600;color:var(--grey);white-space:nowrap}
+.lanes{position:relative;padding:10px 0 4px}
+.lane{position:relative;height:44px;margin:6px 0}
+.bar{position:absolute;top:0;height:100%;background:var(--soft);border:1px solid var(--line);border-left:4px solid var(--ink);padding:3px 8px;overflow:hidden;font-size:13px;line-height:1.3}
+.bar strong{display:block;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar span{color:var(--grey);white-space:nowrap}
+.bar.late{border-left-color:var(--red)}
+.bar.past{opacity:.55}
+.bar.now{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.bar.now span{color:var(--bg);opacity:.75}
+.today{position:absolute;top:-30px;bottom:-6px;width:0;border-left:2px solid var(--red);z-index:2}
+.today i{position:absolute;top:-2px;left:4px;font-style:normal;font-size:13px;font-weight:800;color:var(--red);white-space:nowrap}
+.dl{position:absolute;top:-30px;bottom:-6px;border-left:2px dashed var(--red);z-index:1}
+.dl i{position:absolute;bottom:-24px;left:-4px;font-style:normal;font-size:13px;color:var(--red);font-weight:700;white-space:nowrap}
+.dl.r i{left:auto;right:4px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:34px;font-size:14px;color:var(--grey)}
+.legend em{font-style:normal;display:inline-block;width:14px;height:14px;vertical-align:-2px;margin-right:6px;border:1px solid var(--line)}
+/* 아래 두 칸 */
+.cols{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);border-top:3px solid var(--ink)}
+.todo{list-style:none;margin:0;padding:0}
+.todo li{display:grid;grid-template-columns:5.2em minmax(0,1fr);gap:14px;padding:14px 0;border-top:1px solid var(--line)}
+.todo li:first-child{border-top:0}
+.todo .num{font-size:28px;line-height:1}
+.todo .d{font-size:13px;color:var(--grey);display:block;margin-top:4px;white-space:nowrap}
+.todo li.hot .num{color:var(--red)}
+.todo b{display:block;font-size:17px}
+.todo p{margin:2px 0 0;font-size:15px}
+.tag{display:inline-block;font-size:13px;padding:0 6px;border:1px solid var(--ink);margin-left:6px;white-space:nowrap;vertical-align:1px}
+.crit{margin:0 0 18px}
+.crit .row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:baseline;margin-top:14px;font-size:15px}
+.crit .row .num{font-size:22px}
+.meter{height:12px;background:var(--soft);border:1px solid var(--line);margin-top:6px;position:relative}
+.meter i{position:absolute;inset:0 auto 0 0;background:var(--ink)}
+.meter u{position:absolute;top:-4px;bottom:-4px;border-left:2px solid var(--red)}
+.note{font-size:14px;color:var(--grey);margin:10px 0 0}
+.links a{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-top:1px solid var(--line);color:var(--ink);text-decoration:none;font-weight:600;min-height:44px;align-items:center}
+.links a:hover,.links a:focus-visible{color:var(--red)}
+.links a::after{content:"→";font-family:Archivo,sans-serif}
+.done{columns:2 16em;column-gap:28px;padding:0;margin:0;list-style:none;font-size:15px}
+.done li{break-inside:avoid;padding:6px 0 6px 22px;position:relative;border-top:1px solid var(--line)}
+.done li::before{content:"";position:absolute;left:2px;top:13px;width:10px;height:10px;background:var(--done)}
+footer{font-size:14px;color:var(--grey)}
+@media(max-width:760px){.cols{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.top{grid-template-columns:minmax(0,1fr)}.next{text-align:left}.bar span{display:none}.lane{height:36px}.days b.o{display:none}}
+@media(prefers-reduced-motion:no-preference){.today{animation:pulse 2.4s ease-in-out infinite}@keyframes pulse{50%{opacity:.45}}}
+</style>
+</head>
+<body>
+<header class="band">
+  <div class="wrap top">
+    <div>
+      <h1>모두의 창업 12월: 2R 결과 대기 중, 인터뷰가 먼저다</h1>
+      <p class="lede">1R 서류는 12월 1일에 냈습니다. 지금은 2라운드 진출 평가 기간이고, 12월 계획의 핵심인 보호자 10명 인터뷰가 12월 8일 시작합니다.</p>
+    </div>
+    <div class="next"><span class="num" id="dd">D-2</span><span id="ddl">보호자 인터뷰 시작 (12.8)</span></div>
+  </div>
+</header>
+
+<section class="band" style="padding-top:8px">
+  <div class="wrap">
+    <h2>12월 운행표</h2>
+    <div class="rail" id="rail">
+      <div class="days" id="days"></div>
+      <div class="lanes" id="lanes"></div>
+    </div>
+    <div class="legend">
+      <span><em style="background:var(--ink)"></em>지금 진행 중</span>
+      <span><em style="background:var(--soft);border-left:4px solid var(--red)"></em>계획보다 늦음</span>
+      <span><em style="border:0;border-left:2px dashed var(--red);width:6px"></em>마감</span>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap cols" style="padding-top:28px">
+    <div>
+      <h2>사람이 할 일</h2>
+      <ol class="todo" id="todo"></ol>
+    </div>
+    <div>
+      <h2>12월 인터뷰 통과 기준</h2>
+      <div class="crit" id="crit"></div>
+      <p class="note">가족·지인을 뺀 적격 보호자 10명 기준. 지금은 인터뷰 전이라 모두 0명입니다. 인터뷰 도구 v0.3이 저장한 기록으로 자동 판정합니다.</p>
+      <h2 style="margin-top:28px">바로 열기</h2>
+      <nav class="links">
+        <a href="홈스텝-인터뷰도구-v0.3.html">인터뷰 기록 도구 v0.3</a>
+        <a href="모두의창업-12월.html">점검표·인터뷰 키트 전문</a>
+        <a href="https://homestep2.site.aiapp.help/">홈스텝 웹 시제품 (시연용)</a>
+        <a href="https://44070777-apa.github.io/lab-guide/homestep/">홈스텝 안내 페이지</a>
+      </nav>
+    </div>
+  </div>
+</section>
+
+<section class="band" style="padding-top:0">
+  <div class="wrap" style="border-top:3px solid var(--ink);padding-top:28px">
+    <h2>끝난 일</h2>
+    <ul class="done" id="done"></ul>
+  </div>
+</section>
+
+<footer class="band" style="padding-top:0">
+  <div class="wrap">근거: 진출자 안내책자 일정표, 1R 최종 활동보고서 3-4 (12월 실행 일정), 멘토기관 공지(12.11 증빙). 2R 금액·일정은 아직 공지 전입니다. 2026-12-06 기준.</div>
+</footer>
+
+<script>
+{
+  const lanes = [
+    { s: 1, e: 1, t: '1R 서류 제출', n: '멘토기관 9시 · 플랫폼 13시', k: 'past' },
+    { s: 1, e: 7, t: '모집·출시 알림 페이지, 데브다이브 설계, 빠나나 스토리보드', n: 'AiApp 출시가 막혀 늦음', k: 'late' },
+    { s: 2, e: 10, t: '2라운드 진출 평가', n: '결과 공지 대기', k: 'now' },
+    { s: 8, e: 14, t: '보호자 10명 인터뷰', n: '문제 → 대안 → 시연 3분 → 해법 → 지불·알림', k: '' },
+    { s: 15, e: 21, t: '응답 집계 · 통과 기준 판정', n: '영상 시안 감수 의뢰', k: '' },
+    { s: 22, e: 31, t: '사업계획서·병원 제안서 반영 → 2R 준비', n: '', k: '' }
+  ];
+  const deadlines = [ { d: 10, t: '평가 끝' }, { d: 11, t: '12/1~4 증빙', r: 1 } ];
+  const todo = [
+    { d: 7, w: '내일까지', t: 'AiApp 홈스텝 출시', p: '\'게임 기록\' 받는 정보 지우기 → 약관·개인정보처리방침 게시 체크 → 출시. 출시 알림 신청을 받으려면 먼저 필요합니다.', hot: 1 },
+    { d: 7, w: '내일까지', t: '보호자 섭외 10명', p: '천안·아산 뇌졸중 퇴원 가정, 가족·지인 제외. 섭외 문구는 점검표 4-1에 있습니다.', hot: 1 },
+    { d: 10, w: '12.10 전후', t: '2R 결과 공지 확인', p: '모두의 창업 플랫폼과 멘토기관 안내를 확인합니다.' },
+    { d: 11, w: '12.11까지', t: '12/1~4 사용분 증빙', p: '12/1~4에 창업활동자금 카드를 썼다면 카드매출전표·거래명세서·주문내역서를 제출합니다. 안 썼다면 할 일 없음. 11/30 기준 잔액 61,800원.', tag: '사용 여부 확인' },
+    { d: 14, w: '12.8~14', t: '인터뷰 진행과 기록', p: '1명 30분. 도구 v0.3에 회차마다 저장하고 끝나면 CSV로 내려받습니다.' },
+    { d: 0, w: '아무 때나', t: 'AiApp 11월 금액 확인', p: '보고서에 10만 원과 20만 원이 섞여 있습니다. 합계 30만 원과 맞는 값은 10만 원입니다.', tag: '2R 질의 대비' }
+  ];
+  const crit = [ ['문제 심각도 4점 이상', 0, 7], ['해법 공감 "예"', 0, 7], ['지불 의향 "있음"', 0, 1], ['출시 알림 "예"', 0, 3] ];
+  const done = [
+    '1R 활동보고서·사업계획서·11월 증빙 제출 (12.1)',
+    '아이템을 홈스텝으로 확정',
+    '홈스텝 웹 시제품 5화면 공개, 두 주소 모두 열림 (12.6 확인)',
+    '1:1 멘토링 2회 (11.18, 11.25)와 AI 빌드업 캠프 (11.22)',
+    '창업활동자금 1,938,200원 집행, 증빙 9건',
+    '인터뷰 기록 도구에 통과 기준 판정 추가 (v0.3)',
+    '12월 점검표와 인터뷰 키트 작성'
+  ];
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const pos = d => ((d - 1) / 31 * 100).toFixed(3) + '%';
+  const wid = (s, e) => ((e - s + 1) / 31 * 100).toFixed(3) + '%';
+
+  const now = new Date();
+  const todayD = (now.getFullYear() === 2026 && now.getMonth() === 11) ? now.getDate() : (now < new Date(2026, 11, 1) ? 1 : 31);
+
+  document.getElementById('days').innerHTML = [1, 4, 7, 8, 11, 14, 15, 18, 21, 22, 25, 28, 31].map(d =>
+    '<b class="' + ([4, 18, 25, 28].includes(d) ? 'o' : '') + '" style="left:' + pos(d + .5) + '">' + d + '</b>').join('');
+
+  document.getElementById('lanes').innerHTML =
+    lanes.map(l => '<div class="lane"><div class="bar ' + l.k + '" style="left:' + pos(l.s) + ';width:' + wid(l.s, l.e) + '"><strong>' + esc(l.t) + '</strong><span>' + esc(l.n) + '</span></div></div>').join('') +
+    deadlines.map(x => '<div class="dl' + (x.r ? '' : ' r') + '" style="left:' + pos(x.d + 1) + '"><i>' + x.d + '일 ' + esc(x.t) + '</i></div>').join('') +
+    '<div class="today" style="left:' + pos(todayD + .5) + '"><i>오늘 ' + todayD + '일</i></div>';
+
+  document.getElementById('todo').innerHTML = todo.map(x =>
+    '<li class="' + (x.hot ? 'hot' : '') + '"><div><span class="num">' + (x.d ? '12.' + x.d : '—') + '</span><span class="d">' + esc(x.w) + '</span></div>' +
+    '<div><b>' + esc(x.t) + (x.tag ? '<span class="tag">' + esc(x.tag) + '</span>' : '') + '</b><p>' + esc(x.p) + '</p></div></li>').join('');
+
+  document.getElementById('crit').innerHTML = crit.map(c =>
+    '<div class="row"><span>' + esc(c[0]) + '</span><span><span class="num">' + c[1] + '</span> / ' + c[2] + '명</span></div>' +
+    '<div class="meter" role="img" aria-label="' + esc(c[0]) + ' ' + c[1] + '명, 목표 ' + c[2] + '명"><i style="width:' + Math.min(100, c[1] * 10) + '%"></i><u style="left:' + (c[2] * 10) + '%"></u></div>').join('');
+
+  document.getElementById('done').innerHTML = done.map(t => '<li>' + esc(t) + '</li>').join('');
+
+  const target = new Date(2026, 11, 8);
+  const start = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  const diff = Math.round((target - start) / 86400000);
+  const dd = document.getElementById('dd');
+  if (diff > 0) dd.textContent = 'D-' + diff;
+  else if (diff === 0) dd.textContent = 'D-DAY';
+  else { dd.textContent = 'D+' + (-diff); document.getElementById('ddl').textContent = '보호자 인터뷰 진행 중 (12.8~14)'; }
+}
+</script>
+</body>
+</html>
